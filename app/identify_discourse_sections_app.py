@@ -17,6 +17,7 @@ CONFIG_PATH = "/config/config.json"
 with open(CONFIG_PATH, "r") as fp:
     config = json.load(fp)
 
+
 def allowed_file(filename):
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -57,6 +58,15 @@ def discourse_section_annotation(working_dir, paper_id):
     os.system(cmd)
 
 
+def clean_discourse_section_annotation(working_dir, paper_id):
+    cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'annotation/discourse_section_cleaner.py') \
+          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.json') \
+          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section_cleaned.json')
+
+    print("Running the cmd:", cmd, "...")
+    os.system(cmd)
+
+
 @app.route('/identify_discourse_sections', methods=['POST'])
 def identify_discourse_sections():
     pdf_paper = request.files['pdf_article']
@@ -76,4 +86,8 @@ def identify_discourse_sections():
     print("Annotating discourse sections ...")
     discourse_section_annotation(working_dir, paper_id)
 
-    return io_util.read_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'))
+    # 4. clean text
+    print("preprocess text ..")
+    clean_discourse_section_annotation(working_dir, paper_id)
+
+    return io_util.read_json(io_util.join(working_dir, str(paper_id) + '_discourse_section_cleaned.json'))
