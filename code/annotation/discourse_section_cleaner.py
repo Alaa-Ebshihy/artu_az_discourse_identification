@@ -18,11 +18,13 @@ def clean_paragraph_text(sentences):
     # 1. preprocess
     # a. clean non asci
     # cleaned_paragraph = preprocess_util.remove_non_ascii(raw_paragraph)
-    # b. normalize abbreviations
     for i in range(len(sentences)):
+        # b. normalize abbreviations
         sentences[i] = preprocess_util.normalize_abbreviations(sentences[i])
         # c. remove hyphen
         sentences[i] = preprocess_util.remove_non_necessary_hyphen(sentences[i])
+        # d. clean rejected regex
+        sentences[i] = preprocess_util.remove_rejected_regex(sentences[i])
 
     # # 2. split sentences
     # sentences = preprocess_util.split_paragraph_sentences(cleaned_paragraph)
