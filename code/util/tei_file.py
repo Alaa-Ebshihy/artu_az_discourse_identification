@@ -61,7 +61,9 @@ class TEIFile(object):
         if not self._body:
             paragraph_list = []
             for div in self.soup.find("text").find("body").find_all("div"):
-                if div.find("type") is None and xml_util.elem_to_text(div.find("head")):
+                section_name = xml_util.elem_to_text(div.find("head"))
+                if div.find("type") is None and (
+                        section_name and section_name.lower() != "references" and section_name.lower() != "bibliographical references"):
                     # print(div.find("head"))
                     paragraph_list = paragraph_list + get_section_paragraphs(xml_util.elem_to_text(div.find("head")),
                                                                              div.find_all("p"))
