@@ -27,6 +27,7 @@ XML_TAG_LEXICON = "lexicon"
 XML_TAG_TEXT = "text"
 
 XML_ATTRIBUTE_DOCUMENT_ID = "document_id"
+XML_ATTRIBUTE_TITLE = "title"
 XML_ATTRIBUTE_SECTION_ID = "section_id"
 XML_ATTRIBUTE_SECTION_NAME = "section_name"
 XML_ATTRIBUTE_PARAGRAPH_ID = "paragraph_id"
@@ -40,7 +41,7 @@ default_section_name = ""
 def annotate_with_discourse_section(input_xml_paper, semi_annotation_output_path, paper_id):
     input_file_parsed = tei_file.TEIFile(input_xml_paper)
 
-    paper_body = {XML_ATTRIBUTE_DOCUMENT_ID: paper_id, XML_TAG_FIELDS: []}
+    paper_body = {XML_ATTRIBUTE_DOCUMENT_ID: paper_id, XML_ATTRIBUTE_TITLE: input_file_parsed.title, XML_TAG_FIELDS: []}
 
     paragraph_id = 1
     for paragraph in input_file_parsed.abstract:
